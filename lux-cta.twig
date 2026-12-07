@@ -1,0 +1,5 @@
+{# Lux CTA strip. component: title, button, url #}
+<section component-id="{{ componentId }}" class="lux-cta lux-reveal">
+  <h2 class="lux-heading">{{ component.title }}</h2>
+  {% if component.button and component.url %}<a href="{{ component.url }}" class="lux-btn lux-btn--dark">{{ component.button }}</a>{% endif %}
+</section>

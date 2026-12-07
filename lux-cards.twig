@@ -1,0 +1,15 @@
+{# Lux feature cards. component: title, cards[]: image, title, description, url #}
+<section component-id="{{ componentId }}" class="lux-cards container">
+  {% if component.title %}<h2 class="lux-heading lux-reveal">{{ component.title }}</h2>{% endif %}
+  <div class="lux-cards__grid">
+    {% for c in component.cards %}
+      <a href="{{ c.url }}" class="lux-card lux-reveal">
+        <img src="{{ c.image }}" alt="{{ c.title|e('html_attr') }}" loading="lazy">
+        <div class="lux-card__overlay">
+          <h3>{{ c.title }}</h3>
+          {% if c.description %}<p>{{ c.description }}</p>{% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>

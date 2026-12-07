@@ -1,0 +1,48 @@
+// Lux home components (Porsche-inspired, minimal & bold)
+$lux-dark: #0e1418;
+.lux-btn{display:inline-block;padding:.85rem 2rem;border:1px solid #fff;color:#fff;border-radius:4px;font-weight:600;transition:all .3s;
+  &:hover{background:#fff;color:$lux-dark}
+  &--dark{border-color:$lux-dark;color:$lux-dark;&:hover{background:$lux-dark;color:#fff}}}
+.lux-heading{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:700;color:$lux-dark;margin-bottom:2rem;line-height:1.3}
+.lux-link{font-weight:600;color:$lux-dark;display:inline-flex;gap:.4rem;align-items:center;
+  &::after{content:'‹';transition:transform .3s}}
+[dir=ltr] .lux-link::after{content:'›'}
+
+.lux-hero{position:relative;height:min(92vh,900px);overflow:hidden;background:$lux-dark;margin-bottom:4rem;
+  &__slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;
+    &.is-active{opacity:1;z-index:1}
+    img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s ease-out}
+    &.is-active img{transform:scale(1)}
+    &::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 55%)}}
+  &__content{position:absolute;z-index:2;bottom:12%;inset-inline:6%;color:#fff;max-width:640px}
+  &__title{font-size:clamp(2rem,5vw,4rem);font-weight:700;line-height:1.15;margin-bottom:.75rem}
+  &__subtitle{font-size:1.1rem;opacity:.9;margin-bottom:1.75rem}
+  &__dots{position:absolute;z-index:3;bottom:5%;inset-inline:6%;display:flex;gap:.5rem;
+    button{width:36px;height:3px;background:rgba(255,255,255,.4);transition:background .3s;&.is-active{background:#fff}}}}
+
+.lux-cta{text-align:center;padding:3rem 1rem 4rem}
+
+.lux-models{margin-bottom:5rem;
+  &__grid{display:grid;gap:2.5rem 2rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+.lux-model{display:block;
+  &__img{aspect-ratio:16/10;overflow:hidden;background:#f2f2f2;border-radius:6px;margin-bottom:1rem;
+    img{width:100%;height:100%;object-fit:cover;transition:transform .6s}}
+  &:hover img{transform:scale(1.05)}
+  &:hover .lux-link::after{transform:translateX(-4px)}
+  &__label{font-size:.8rem;color:#666;letter-spacing:.03em}
+  &__name{font-size:1.5rem;font-weight:700;color:$lux-dark;margin:.2rem 0}
+  &__note{font-size:.85rem;color:#b3261e;margin-bottom:.25rem}
+  &__desc{color:#555;margin-bottom:.75rem;font-size:.95rem}}
+
+.lux-cards{margin-bottom:5rem;
+  &__grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+.lux-card{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:6px;
+  img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+  &:hover img{transform:scale(1.06)}
+  &__overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.75rem;color:#fff;
+    background:linear-gradient(to top,rgba(0,0,0,.7),transparent 60%);
+    h3{font-size:1.4rem;font-weight:700;margin-bottom:.3rem}p{opacity:.85;font-size:.95rem}}}
+
+.lux-reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;
+  &.is-visible{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lux-reveal{opacity:1;transform:none}.lux-hero__slide img{transition:none}}

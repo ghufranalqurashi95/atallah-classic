@@ -1,0 +1,16 @@
+{# Lux model tiles. component: title, items[]: image, label, name, description, url, note #}
+<section component-id="{{ componentId }}" class="lux-models container">
+  {% if component.title %}<h2 class="lux-heading lux-reveal">{{ component.title }}</h2>{% endif %}
+  <div class="lux-models__grid">
+    {% for item in component.items %}
+      <a href="{{ item.url }}" class="lux-model lux-reveal">
+        <div class="lux-model__img"><img src="{{ item.image }}" alt="{{ item.name|e('html_attr') }}" loading="lazy"></div>
+        {% if item.label %}<span class="lux-model__label">{{ item.label }}</span>{% endif %}
+        <h3 class="lux-model__name">{{ item.name }}</h3>
+        {% if item.note %}<p class="lux-model__note">{{ item.note }}</p>{% endif %}
+        {% if item.description %}<p class="lux-model__desc">{{ item.description }}</p>{% endif %}
+        <span class="lux-link">{{ component.link_text ?: 'اكتشف' }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

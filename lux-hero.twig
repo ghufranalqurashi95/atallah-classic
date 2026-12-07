@@ -1,0 +1,21 @@
+{# Lux hero: full-screen slides. component.slides[]: image, mobile_image, title, subtitle, button, url #}
+<section component-id="{{ componentId }}" class="lux-hero" data-lux-hero>
+  {% for i, s in component.slides %}
+    <div class="lux-hero__slide {{ i == 0 ? 'is-active' : '' }}">
+      <picture>
+        {% if s.mobile_image %}<source media="(max-width:767px)" srcset="{{ s.mobile_image }}">{% endif %}
+        <img src="{{ s.image }}" alt="{{ s.title|e('html_attr') }}" {{ i == 0 ? 'fetchpriority="high"' : 'loading="lazy"' }}>
+      </picture>
+      <div class="lux-hero__content">
+        {% if s.title %}<h2 class="lux-hero__title">{{ s.title }}</h2>{% endif %}
+        {% if s.subtitle %}<p class="lux-hero__subtitle">{{ s.subtitle }}</p>{% endif %}
+        {% if s.button and s.url %}<a href="{{ s.url }}" class="lux-btn">{{ s.button }}</a>{% endif %}
+      </div>
+    </div>
+  {% endfor %}
+  {% if component.slides|length > 1 %}
+    <div class="lux-hero__dots">
+      {% for i, s in component.slides %}<button type="button" aria-label="{{ i + 1 }}" class="{{ i == 0 ? 'is-active' : '' }}"></button>{% endfor %}
+    </div>
+  {% endif %}
+</section>
